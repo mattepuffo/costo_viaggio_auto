@@ -19,7 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final _formKey = GlobalKey<FormState>();
   double? _costoTotale;
   bool _puoSalvare = false;
-  bool _andataRitorno = false; // <-- aggiunto
+  bool _andataRitorno = false;
 
   @override
   void dispose() {
