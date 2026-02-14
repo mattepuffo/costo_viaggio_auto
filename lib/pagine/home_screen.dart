@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import '../database/database.dart';
 import '../widgets/app_drawer.dart';
@@ -68,14 +69,14 @@ class _HomeScreenState extends State<HomeScreen> {
     await widget.db
         .into(widget.db.viaggi)
         .insert(
-      ViaggiCompanion.insert(
-        macchina: nomeMacchina,
-        tratta: nomeTratta,
-        costoBenzina: costoBenzina,
-        costoViaggio: costoViaggio,
-        data: dataOra,
-      ),
-    );
+          ViaggiCompanion.insert(
+            macchina: nomeMacchina,
+            tratta: nomeTratta,
+            costoBenzina: costoBenzina,
+            costoViaggio: costoViaggio,
+            data: dataOra,
+          ),
+        );
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(

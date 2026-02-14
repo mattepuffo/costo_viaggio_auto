@@ -1,6 +1,8 @@
 import 'package:costo_viaggio_auto/pagine/pedaggio_form_screen.dart';
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import '../database/database.dart';
+import '../main.dart' as widget;
 import '../widgets/app_drawer.dart';
 
 class PedaggiScreen extends StatelessWidget {
@@ -31,6 +33,7 @@ class PedaggiScreen extends StatelessWidget {
         ],
       ),
     );
+
     if (conferma == true) {
       await db.delete(db.pedaggi).delete(pedaggio);
       if (context.mounted) {
@@ -61,7 +64,9 @@ class PedaggiScreen extends StatelessWidget {
         ],
       ),
       body: StreamBuilder<List<PedaggiData>>(
-        stream: db.select(db.pedaggi).watch(),
+        stream: (db.select(
+          db.pedaggi,
+        )..orderBy([(t) => OrderingTerm(expression: t.tratta)])).watch(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());

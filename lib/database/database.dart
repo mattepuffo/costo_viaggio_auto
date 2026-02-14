@@ -6,6 +6,8 @@ import 'package:drift/native.dart';
 
 part 'database.g.dart';
 
+// dart run build_runner build --delete-conflicting-outputs
+
 class Macchine extends Table {
   IntColumn get id => integer().autoIncrement()();
 
@@ -41,21 +43,22 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, from, to) async {
-      if (from == 1) {
+      if (from < 2) {
         await m.createTable(viaggi);
+      }
+      if (from < 4) {
+        await m.dropColumn(viaggi, 'titolo');
       }
     },
     onCreate: (m) async {
       await m.createAll();
     },
-    beforeOpen: (details) async {
-      // opzionale: callback eseguita prima dell'apertura
-    },
+    // beforeOpen: (details) async {},
   );
 }
 
