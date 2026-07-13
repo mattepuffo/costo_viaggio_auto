@@ -2,7 +2,7 @@ name: costo_viaggio_auto
 description: "App per il calcolo del costo del viaggio in macchina"
 publish_to: 'none'
 
-version: 1.0.3
+version: 1.0.4
 
 environment:
   sdk: ^3.8.1

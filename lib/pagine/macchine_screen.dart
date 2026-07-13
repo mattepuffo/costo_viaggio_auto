@@ -29,6 +29,7 @@ class MacchineScreen extends StatelessWidget {
         ],
       ),
     );
+
     if (conferma == true) {
       await db.delete(db.macchine).delete(macchina);
       if (context.mounted) {

@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart' show OrderingTerm, OrderingMode;
 import 'package:flutter/material.dart';
 import '../database/database.dart';
+import '../main.dart';
 import '../widgets/app_drawer.dart';
 
 class ViaggiScreen extends StatefulWidget {
@@ -47,6 +48,38 @@ class _ViaggiScreenState extends State<ViaggiScreen> {
         viaggio.costoBenzina.toString().contains(_searchText) ||
         viaggio.costoViaggio.toString().contains(_searchText) ||
         viaggio.data.toString().contains(_searchText);
+  }
+
+  Future<void> _cancellaViaggio(
+    BuildContext context,
+    ViaggiData viaggio,
+  ) async {
+    final conferma = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Conferma eliminazione'),
+        content: Text('Vuoi davvero eliminare il viaggio "${viaggio.tratta}"?'),
+        actions: [
+          TextButton(
+            child: const Text('Annulla'),
+            onPressed: () => Navigator.of(context).pop(false),
+          ),
+          TextButton(
+            child: const Text('Elimina', style: TextStyle(color: Colors.red)),
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
+        ],
+      ),
+    );
+
+    if (conferma == true) {
+      await db.delete(db.viaggi).delete(viaggio);
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Viaggio eliminato')));
+      }
+    }
   }
 
   @override
@@ -98,6 +131,16 @@ class _ViaggiScreenState extends State<ViaggiScreen> {
                           'Costo viaggio: ${v.costoViaggio.toStringAsFixed(2)} €\n'
                           'Costo benzina: ${v.costoBenzina.toStringAsFixed(2)} €\n'
                           'Data: ${_formatDateTime(v.data)}',
+                        ),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.delete, color: Colors.red),
+                              tooltip: 'Elimina',
+                              onPressed: () => _cancellaViaggio(context, v),
+                            ),
+                          ],
                         ),
                       );
                     },
